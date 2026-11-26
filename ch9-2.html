@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Ch9 使用 CSS 製作多層級選單 - AI 增強版</title>
+<style>
+  /* 清除預設清單樣式與內外距 */
+  ul.menu, ul.menu ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 主選單橫向排列 */
+  ul.menu > li {
+    float: left;
+    position: relative; /* 作為第一層下拉子選單的定位基準 */
+    width: 140px;
+  }
+
+  /* 選單連結基本樣式與外觀設計 */
+  ul.menu a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #1b4f72;
+    background-color: #d6eaf8; /* 設定淺藍色背景，方便呈現同背景加深框線與圓角效果 */
+    
+    /* 【AI增修說明 1】：設定選單能有 5% 圓角 */
+    border-radius: 5%;
+    
+    /* 【AI增修說明 2】：選單框線採 2px 的同背景加深色系（背景為淺藍 #d6eaf8，框線採用深藍色 #2874a6） */
+    border: 2px solid #2874a6;
+    
+    margin: 1px; /* 微調間距讓每個項目的圓角與 2px 框線清晰可見 */
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  /* 滑鼠移過選單項目的互動變色效果 */
+  ul.menu a:hover {
+    background-color: #2874a6;
+    color: #ffffff;
+  }
+
+  /* 第一層下拉子選單（預設隱藏） */
+  ul.menu ul {
+    display: none;
+    position: absolute;
+    top: 100%; /* 顯示在主選單正下方 */
+    left: 0;
+    width: 140px;
+    z-index: 10;
+  }
+
+  /* 子選單內的 li 也需設為 relative，作為下一層（第三層）選單的定位基準 */
+  ul.menu ul li {
+    position: relative;
+  }
+
+  /* 【AI增修說明 3】：子選單（如「台南小吃>>」展開的右側選單）在其對應上層選單之右下方各 5% 處開始顯示 */
+  ul.menu ul ul {
+    top: 5%;    /* 相對於上層選單向下偏移 5% */
+    left: 105%; /* 上層選單寬度為 100%（右側邊緣），再往右偏移 5%，即為 105% */
+    z-index: 20;
+  }
+
+  /* 當滑鼠移入父層 li 時，顯示對應的下一層 ul 子選單 */
+  ul.menu li:hover > ul {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 依據截圖還原的三層級選單結構 -->
+  <ul class="menu">
+    <li>
+      <a href="#">台北景點</a>
+      <ul>
+        <li><a href="#">台北101</a></li>
+        <li><a href="#">迪化街</a></li>
+        <li><a href="#">士林夜市</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">澎湖景點</a>
+      <ul>
+        <li><a href="#">跨海大橋</a></li>
+        <li><a href="#">沙灘</a></li>
+        <li><a href="#">觀音亭</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">台南景點</a>
+      <ul>
+        <li><a href="#">赤崁樓</a></li>
+        <li><a href="#">台南孔廟</a></li>
+        <li>
+          <a href="#">台南小吃&gt;&gt;</a>
+          <ul>
+            <li><a href="#">八寶冰</a></li>
+            <li><a href="#">蚵仔煎</a></li>
+            <li><a href="#">米糕</a></li>
+            <li><a href="#">牛肉湯</a></li>
+            <li><a href="#">肉燥飯</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+</body>
+</html>
